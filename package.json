@@ -4,8 +4,8 @@
     "url": "https://github.com/polyipseity/obsidian-plugin-library/issues"
   },
   "dependencies": {
-    "@capacitor/core": "^8.0.2",
-    "@capacitor/filesystem": "^8.1.0",
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/filesystem": "^9.0.0",
     "@jridgewell/trace-mapping": "^0.3.29",
     "async-lock": "^1.4.1",
     "browser-util-inspect": "^0.2.0",
