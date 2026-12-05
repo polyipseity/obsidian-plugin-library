@@ -4,7 +4,7 @@
     "url": "https://github.com/polyipseity/obsidian-plugin-library/issues"
   },
   "dependencies": {
-    "@capacitor/core": "^8.0.2",
+    "@capacitor/core": "^9.0.0",
     "@capacitor/filesystem": "^8.1.0",
     "@jridgewell/trace-mapping": "^0.3.29",
     "async-lock": "^1.4.1",
@@ -14,7 +14,7 @@
     "es-toolkit": "^1.50.0",
     "espree": "^11.1.0",
     "file-saver": "^2.0.5",
-    "i18next": "^26.1.0",
+    "i18next": "^27.2.10",
     "i18next-resources-to-backend": "^1.2.1",
     "import-meta-resolve": "^4.1.0",
     "lucide": "^1.16.0",
@@ -64,7 +64,7 @@
     "globals": "^17.2.0",
     "happy-dom": "^21.0.4",
     "if-ci": "^3.0.0",
-    "jsdom": "^30.0.0",
+    "jsdom": "^31.0.1",
     "markdownlint-cli2": "^0.24.0",
     "prettier": "^3.2.5",
     "prettier-plugin-svelte": "^4.1.1",
