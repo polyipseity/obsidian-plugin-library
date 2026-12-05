@@ -29,14 +29,12 @@ updates:
         versions: [">1.4.11"]
       - dependency-name: "@polyipseity/obsidian"
         versions: [">1.4.11"]
-      # TypeScript 7 blocks two tools: svelte-preprocess calls typescript.transpileModule,
-      # which 7.0 does not export, and typescript-eslint peers typescript <6.1.0.
+      # TypeScript 7 blocks two tools. The typescript 7.0 package exports only its version at
+      # the root (the compiler API is under ./unstable/*), so svelte-preprocess 6.0.6, which
+      # calls typescript.transpileModule, cannot run; typescript-eslint 8.74 peers
+      # typescript <6.1.0.
       - dependency-name: "typescript"
         update-types: ["version-update:semver-major"]
-      # Svelte 5.57 compiles to $.only_child(...), which obsidian-terminal runtime (5.56.8)
-      # lacks. Move svelte together with obsidian-terminal lockfile.
-      - dependency-name: "svelte"
-        versions: [">5.56.8"]
 
   # GitHub Actions (workflow dependencies)
   - package-ecosystem: "github-actions"
