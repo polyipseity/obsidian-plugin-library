@@ -29,6 +29,10 @@ updates:
         versions: [">1.4.11"]
       - dependency-name: "@polyipseity/obsidian"
         versions: [">1.4.11"]
+      # TypeScript 7 blocks two tools: svelte-preprocess calls typescript.transpileModule,
+      # which 7.0 does not export, and typescript-eslint peers typescript <6.1.0.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
 
   # GitHub Actions (workflow dependencies)
   - package-ecosystem: "github-actions"
