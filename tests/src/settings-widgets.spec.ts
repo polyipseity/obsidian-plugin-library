@@ -761,10 +761,11 @@ describe("settings-widgets.ts — widget utilities", () => {
       });
 
       it("skips the write into a number field focused in another document", () => {
-        const frame = document.body.appendChild(
-            document.createElement("iframe"),
-          ),
-          { contentDocument } = frame;
+        const frame = document.createElement("iframe");
+        // An empty srcdoc gives the frame a document; happy-dom 21 skips page loading otherwise.
+        frame.srcdoc = "";
+        document.body.appendChild(frame);
+        const { contentDocument } = frame;
         if (!contentDocument) throw new Error("iframe has no document");
         const field = numberField(
           "macOS/Windows",

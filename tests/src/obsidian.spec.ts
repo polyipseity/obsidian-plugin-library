@@ -613,7 +613,10 @@ describe("obsidian.ts — Obsidian API utilities", () => {
     });
 
     it("keeps the caret of an input focused in another document", async () => {
-      const frame = document.body.appendChild(document.createElement("iframe"));
+      const frame = document.createElement("iframe");
+      // An empty srcdoc gives the frame a document; happy-dom 21 skips page loading otherwise.
+      frame.srcdoc = "";
+      document.body.appendChild(frame);
       const { contentDocument } = frame;
       if (!contentDocument) throw new Error("iframe has no document");
       const ui = new UpdatableUI();
