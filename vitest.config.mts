@@ -40,6 +40,15 @@ export default defineConfig({
       provider: "istanbul", // istanbul is agnostic of engine
     },
     environment: "happy-dom",
+    // happy-dom 21 disables iframe page loading by default. Tests of fields
+    // focused in another window rely on iframe documents.
+    environmentOptions: {
+      happyDOM: {
+        settings: {
+          enableIframePageLoading: true,
+        },
+      },
+    },
     include: ["tests/**/*.spec.{ts,js,mjs}", "tests/**/*.test.{ts,js,mjs}"],
     server: {
       deps: {
