@@ -64,7 +64,7 @@
     "globals": "^17.2.0",
     "happy-dom": "^21.0.4",
     "if-ci": "^3.0.0",
-    "jsdom": "^30.0.0",
+    "jsdom": "^31.0.1",
     "markdownlint-cli2": "^0.24.0",
     "prettier": "^3.2.5",
     "prettier-plugin-svelte": "^4.1.1",
