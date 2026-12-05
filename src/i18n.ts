@@ -41,6 +41,8 @@ export async function createI18n(
   const missingTranslationKey = "errors.missing-translation";
   let missingInterpolationHandlerReentrant = false;
   const ret = createInstance({
+    // eslint-disable-next-line eslint-comments/no-restricted-disable -- See below.
+    // eslint-disable-next-line @typescript-eslint/no-deprecated -- Obsidian's global i18next, which the README suggests aliasing, is older and leaves it off; i18next 27 canonicalizes codes by default.
     cleanCode: true,
     missingInterpolationHandler(text, value: RegExpExecArray) {
       if (missingInterpolationHandlerReentrant) {
@@ -81,6 +83,7 @@ export async function createI18n(
       return defaultValue ?? key;
     },
     returnNull: false,
+    returnEmptyString: true,
     ...options,
   }).use(
     resourcesToBackend(async (language: string, namespace: string) => {

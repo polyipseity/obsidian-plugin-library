@@ -111,6 +111,7 @@ export function mergeResources<const Ts extends readonly I18nResources[]>(
 
 export namespace LibraryLocales {
   export const RETURN_NULL = false,
+    RETURN_EMPTY_STRING = true,
     DEFAULT_LANGUAGE = "en",
     DEFAULT_NAMESPACE = "translation",
     FALLBACK_LANGUAGES = deepFreeze({

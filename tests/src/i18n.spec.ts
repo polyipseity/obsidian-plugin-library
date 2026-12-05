@@ -38,6 +38,12 @@ describe("i18n.ts — internationalization utilities", () => {
   });
 
   describe("createI18n", () => {
+    const emptyResources: I18nResources = {
+      en: {
+        translation: async () => ({ description: "" }),
+      },
+    };
+
     it("creates i18n instance with resources", async () => {
       const resources: I18nResources = {
         en: {
@@ -67,6 +73,40 @@ describe("i18n.ts — internationalization utilities", () => {
       const result = i18n.t("greeting", { name: "World" });
 
       expect(result).toBe("Hello, World!");
+    });
+
+    it("returns an empty translation as an empty string", async () => {
+      const i18n = await createI18n(emptyResources);
+
+      expect(i18n.t("description")).toBe("");
+    });
+
+    it("lets options turn empty translations back into fallbacks", async () => {
+      const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+      const i18n = await createI18n(
+        emptyResources,
+        {},
+        { returnEmptyString: false },
+      );
+
+      expect(i18n.t("description")).toBe("description");
+      expect(warnSpy).toHaveBeenCalled();
+    });
+
+    it("keeps cleanCode on for older i18next builds", async () => {
+      const i18n = await createI18n(emptyResources);
+      const overridden = await createI18n(
+        emptyResources,
+        {},
+        { cleanCode: false },
+      );
+
+      // eslint-disable-next-line eslint-comments/no-restricted-disable -- See below.
+      // eslint-disable-next-line @typescript-eslint/no-deprecated -- Older i18next builds need the explicit default.
+      expect(i18n.options.cleanCode).toBe(true);
+      // eslint-disable-next-line eslint-comments/no-restricted-disable -- See below.
+      // eslint-disable-next-line @typescript-eslint/no-deprecated -- Callers can override the compatibility default.
+      expect(overridden.options.cleanCode).toBe(false);
     });
 
     it("supports multiple languages", async () => {
